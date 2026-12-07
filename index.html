@@ -136,9 +136,10 @@ function unlockBabi(event){
   document.getElementById('passwordGate').remove();
   window.scrollTo(0,0);
  }else{
-  document.getElementById('passwordError').textContent='Oops, you already forgot? Try again, babi! ♡';
-  document.getElementById('babiPassword').value='';
-  document.getElementById('babiPassword').focus();
+  document.getElementById('passwordError').textContent =
+      'Oops, you already forgot? Try again, babi! ♡';
+document.getElementById('babiPassword').value = '';
+    document.getElementById('babiPassword').focus();
  }
  return false;
 }
