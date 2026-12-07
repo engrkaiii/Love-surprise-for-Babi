@@ -35,17 +35,25 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
 </head>
 <body class="locked">
 <div id="passwordGate">
- <form class="gate-card" onsubmit="return unlockBabi(event)">
-  <div style="font-size:34px;color:#d18ca6;margin-bottom:12px">♡ ✿ ♡</div>
+ <form class="gate-card" id="passwordForm">
+  <div style="font-size:34px;color:#b99add;margin-bottom:12px">♡ ✿ ♡</div>
   <div class="eyebrow">A little surprise awaits</div>
   <h1 style="font-size:43px;margin:13px 0">For my Babi</h1>
-  <p class="intro" style="font-size:14px;margin-bottom:18px">A tiny secret before you enter...<br>Can you guess our special code? 💗</p>
-  <label for="babiPassword" class="sub" style="display:block">Enter the password</label>
-  <input id="babiPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••" maxlength="20" aria-label="Website password" required>
-  <button class="btn" type="submit" style="width:100%">Unlock my surprise ♡</button>
+
+  <p class="intro" style="font-size:14px">
+    A tiny secret before you enter...<br>
+    Can you guess our special code? 💜
+  </p>
+
+  <label for="babiPassword">Enter the password</label>
+  <input id="babiPassword" type="password" placeholder="••••••" required>
+
+  <button class="btn" type="submit" style="width:100%">
+    Unlock my surprise ♡
+  </button>
+
   <p id="passwordError" role="alert"></p>
-  <div style="font-size:20px;color:#d18ca6;margin-top:8px">Made with love, just for you</div>
- </form>
+</form>
 </div>
 <header class="hero">
  <div class="hero-inner">
