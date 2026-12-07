@@ -28,14 +28,20 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
 .soft{background:#ffebf2;border-radius:20px;padding:32px 20px;margin:28px 0;text-align:center}
 .choices button{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:#fff8fa;color:#805365;cursor:pointer}
 .choices button:hover{background:#ffe5ee}.choices button:disabled{cursor:default;opacity:.8}
+.open-when-section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 20px;margin:28px 0;text-align:center}
+.open-when-section h3{font-weight:400;color:#a85f7c;font-size:25px;margin:0 0 6px}
+.open-when-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.open-when-grid button{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fff8fa;color:#805365;cursor:pointer;transition:.2s;font-size:14px}
+.open-when-grid button:hover{background:#ffe5ee;transform:translateY(-1px)}
+#openWhenMessage{background:#ffebf2;border-radius:14px;padding:18px;margin-top:14px;color:#704d5c;line-height:1.7;min-height:60px;display:grid;place-items:center}
 .foot{text-align:center;padding:35px 15px 15px;color:#b68b9b;font:10px Arial,sans-serif;letter-spacing:2px}
 .heart{font-size:54px;background:none;border:0;cursor:pointer;animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.12)}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{min-height:80vh}.card{padding:18px}}
+@media(max-width:560px){.grid,.open-when-grid{grid-template-columns:1fr}.hero{min-height:80vh}.card{padding:18px}}
 </style>
 </head>
 <body class="locked">
 <div id="passwordGate">
-<form class="gate-card" id="passwordForm" onsubmit="return unlockBabi(event)">
+<form class="gate-card" id="passwordForm">
   <div style="font-size:34px;color:#b99add;margin-bottom:12px">♡ ✿ ♡</div>
   <div class="eyebrow">A little surprise awaits</div>
   <h1 style="font-size:43px;margin:13px 0">For my Babi</h1>
@@ -45,7 +51,7 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
     Can you guess our special code? 💜
   </p>
 
-  <label for="babiPassword">Enter the password</label>
+  <label for="babiPassword" class="sub">Enter the password</label>
   <input id="babiPassword" type="password" placeholder="••••••" required>
 
   <button class="btn" type="submit" style="width:100%">
@@ -62,7 +68,7 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
   <h1>My Babi</h1>
   <p class="intro">I made a little corner of the internet just for you. Because you deserve something as special as you are. ♡</p>
   <button class="btn" onclick="document.getElementById('surprises').scrollIntoView()">Open your surprise ♡</button>
-  <div style="margin-top:28px;color:#d18ca6;font-size:22px">♡　✧　♡</div>
+  <div style="margin-top:28px;color:#d18ca6;font-size:22px">♡ ✧ ♡</div>
  </div>
 </header>
 <main id="surprises">
@@ -72,7 +78,7 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
  </section>
  <section class="grid">
   <article class="card"><div class="emoji">💌</div><h3>A letter for you</h3><p>A little something straight from my heart.</p><button class="linkbtn" onclick="showPanel('letter')">Read my letter →</button></article>
-  <article class="card"><div class="emoji">🎀</div><h3>Secret messages</h3><p>Little reminders for whenever you need them.</p><button class="linkbtn" onclick="showPanel('secrets')">Unlock a secret →</button></article>
+  <article class="card"><div class="emoji">🎀</div><h3>Secret messages</h3><p>Little reminders for whenever you need them.</p><button class="linkbtn" onclick="showPanel('secrets');nextSecret()">Unlock a secret →</button></article>
   <article class="card"><div class="emoji">💕</div><h3>Love quiz</h3><p>Let's see how well you know us.</p><button class="linkbtn" onclick="showPanel('quiz');startQuiz()">Play with me →</button></article>
   <article class="card"><div class="emoji">🌷</div><h3>A tiny surprise</h3><p>One more reason to smile today.</p><button class="linkbtn" onclick="showPanel('surprise')">Find out →</button></article>
  </section>
@@ -81,9 +87,8 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
   <p>Babi, I hope you know how much you mean to me. I may not always find the perfect words to express how much I love you, but I hope my actions remind you every day that you are special to me.</p>
   <p>Hindi ko nasasabi sa'yo palagi pero I'm truly blessed to have you, baby. I hope na palagi mong naaalala na mahal na mahal kita.</p>
   <p>Thank you for being my favorite person, my happiness, and one of the most beautiful parts of my life. If I could choose all over again, I'd still choose you everyday.</p>
-  <p> I love you so much, my Reign.</p>
+  <p>I love you so much, my Reign.</p>
   <p style="text-align:right;color:#b56e89;font-style:italic">Forever yours, ♡</p>
-  <p class="sub">Personalize this letter with your own words before publishing.</p>
  </section>
  <section id="secrets" class="panel">
   <h3>Secret Message ♡</h3><p id="secretText"></p>
@@ -103,30 +108,18 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
   <button class="heart" onclick="sendLove()" aria-label="Send a heart">💗</button>
   <div id="loveCount" class="sub">Love sent: 0</div><p class="sub" id="loveNote">Every little tap is a hug from me.</p>
  </section>
- <section>
- <h3>Open when you're... 🎀</h3>
-<p>Choose a little envelope, babi. ♡</p>
+ <section class="open-when-section">
+  <h3>Open when you're... 🎀</h3>
+  <p class="sub">Choose a little envelope, babi. ♡</p>
   <div class="open-when-grid">
-
-  <button onclick="openWhen('miss')">🥺 Open when you miss me</button>
-
-  <button onclick="openWhen('sad')">☹️ Open when you're sad</button>
-
-  <button onclick="openWhen('mad')">😡 Open when you're mad at me</button>
-
-  <button onclick="openWhen('sleep')">🌙 Open when you can't sleep</button>
-
-  <button onclick="openWhen('kiss')">💋 Open when you need kisses</button>
-
-  <button onclick="openWhen('naughty')">😏 Open when you're feeling naughty</button>
-
-</div>
-
-<div id="openWhenMessage">
- 
-  Pick an envelope, babi. 💌
-</div>
- 
+    <button onclick="openWhen('miss')">🥺 Open when you miss me</button>
+    <button onclick="openWhen('sad')">☹️ Open when you're sad</button>
+    <button onclick="openWhen('mad')">😡 Open when you're mad at me</button>
+    <button onclick="openWhen('sleep')">🌙 Open when you can't sleep</button>
+    <button onclick="openWhen('kiss')">💋 Open when you need kisses</button>
+    <button onclick="openWhen('naughty')">😏 Open when you're feeling naughty</button>
+  </div>
+  <div id="openWhenMessage">Pick an envelope, babi. 💌</div>
  </section>
  <section class="center" style="padding:20px 5px">
   <div style="font-size:25px;color:#d18ca6">୨୧</div><h2>That's not all, Babi...</h2>
@@ -136,10 +129,8 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
  <footer class="foot">MADE ESPECIALLY FOR BABI · WITH LOVE ♡</footer>
 </main>
 <script>
-
 document.getElementById("passwordForm").addEventListener("submit", function(event) {
   event.preventDefault();
-
   const password = document.getElementById("babiPassword").value.trim();
 
   if (password === "102526") {
@@ -149,25 +140,82 @@ document.getElementById("passwordForm").addEventListener("submit", function(even
   } else {
     document.getElementById("passwordError").textContent =
       "Oops, you already forgot? Try again, babi! ♡";
-
     document.getElementById("babiPassword").value = "";
     document.getElementById("babiPassword").focus();
   }
 });
 
-const panels=['letter','secrets','quiz','surprise'];
-function showPanel(id){panels.forEach(p=>document.getElementById(p).classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'});}
-const secrets=['You make ordinary days feel extraordinary. ♡','I hope you never doubt my love for you.','No matter how busy I am, you're always in my mind.','Miss na kita. Yung tipong hindi lang hug ang gusto ko. HEHEHE.','Warning: This message comes with unlimited kisses. Redeemable anytime, anywhere, preferably when we're alone. 🤭'];
-let secretIndex=0;function nextSecret(){document.getElementById('secretText').textContent=secrets[secretIndex++%secrets.length];}
-let loveCount=0;function sendLove(){loveCount++;document.getElementById('loveCount').textContent='Love sent: '+loveCount;document.getElementById('loveNote').textContent=loveCount>=10?'A million more hugs and kisses for you, Babi! 💗':'Sending you another little hug! ♡';}
-const questions=[
- {q:'Who is the luckiest person in this relationship?',a:['Me, obviously!','You, because you have me!','Both of us!'],correct:2,reply:'Correct! We are both lucky to have each other. 💗'},
- {q:'What is my favorite thing about you?',a:['Your smile','Your beautiful heart','Everything about you'],correct:2,reply:'Exactly! There is no choosing just one.'},
- {q:'How long will I keep choosing you?',a:['Only today','Until tomorrow','Every day, for as long as I can'],correct:2,reply:'That’s right, baby. Always ikaw. ❤️'}
-];let qIndex=0;
-function startQuiz(){qIndex=0;renderQuestion();}
-function renderQuestion(){let q=questions[qIndex];document.getElementById('question').textContent='Question '+(qIndex+1)+': '+q.q;document.getElementById('feedback').textContent='';document.getElementById('nextQ').style.display='none';let c=document.getElementById('choices');c.innerHTML='';q.a.forEach((answer,i)=>{let b=document.createElement('button');b.textContent=answer;b.onclick=()=>{if(i===q.correct){c.querySelectorAll('button').forEach(x=>x.disabled=true);document.getElementById('feedback').textContent=q.reply;document.getElementById('nextQ').style.display='inline-block';}else{document.getElementById('feedback').textContent='Hehe, try again, babi! 💕';}};c.appendChild(b);});}
-function nextQuestion(){qIndex++;if(qIndex>=questions.length){document.getElementById('question').textContent='You passed my little love quiz!';document.getElementById('choices').innerHTML='💗 💗 💗';document.getElementById('feedback').textContent='Your prize is unlimited love from me. I love you, Babi!';document.getElementById('nextQ').style.display='none';}else renderQuestion();}
+const panels = ['letter', 'secrets', 'quiz', 'surprise'];
+function showPanel(id) {
+  panels.forEach(p => document.getElementById(p).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+const secrets = [
+  "You make ordinary days feel extraordinary. ♡",
+  "I hope you never doubt my love for you.",
+  "No matter how busy I am, you're always in my mind.",
+  "Miss na kita. Yung tipong hindi lang hug ang gusto ko. HEHEHE.",
+  "Warning: This message comes with unlimited kisses. Redeemable anytime, anywhere, preferably when we're alone. 🤭"
+];
+let secretIndex = 0;
+function nextSecret() {
+  document.getElementById('secretText').textContent = secrets[secretIndex++ % secrets.length];
+}
+
+let loveCount = 0;
+function sendLove() {
+  loveCount++;
+  document.getElementById('loveCount').textContent = 'Love sent: ' + loveCount;
+  document.getElementById('loveNote').textContent = loveCount >= 10
+    ? 'A million more hugs and kisses for you, Babi! 💗'
+    : 'Sending you another little hug! ♡';
+}
+
+const questions = [
+  {q: 'Who is the luckiest person in this relationship?', a: ['Me, obviously!', 'You, because you have me!', 'Both of us!'], correct: 2, reply: 'Correct! We are both lucky to have each other. 💗'},
+  {q: 'What is my favorite thing about you?', a: ['Your smile', 'Your beautiful heart', 'Everything about you'], correct: 2, reply: 'Exactly! There is no choosing just one.'},
+  {q: 'How long will I keep choosing you?', a: ['Only today', 'Until tomorrow', 'Every day, for as long as I can'], correct: 2, reply: 'That’s right, baby. Always ikaw. ❤️'}
+];
+let qIndex = 0;
+function startQuiz() {
+  qIndex = 0;
+  renderQuestion();
+}
+function renderQuestion() {
+  let q = questions[qIndex];
+  document.getElementById('question').textContent = 'Question ' + (qIndex + 1) + ': ' + q.q;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('nextQ').style.display = 'none';
+  let c = document.getElementById('choices');
+  c.innerHTML = '';
+  q.a.forEach((answer, i) => {
+    let b = document.createElement('button');
+    b.textContent = answer;
+    b.onclick = () => {
+      if (i === q.correct) {
+        c.querySelectorAll('button').forEach(x => x.disabled = true);
+        document.getElementById('feedback').textContent = q.reply;
+        document.getElementById('nextQ').style.display = 'inline-block';
+      } else {
+        document.getElementById('feedback').textContent = 'Hehe, try again, babi! 💕';
+      }
+    };
+    c.appendChild(b);
+  });
+}
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= questions.length) {
+    document.getElementById('question').textContent = 'You passed my little love quiz!';
+    document.getElementById('choices').innerHTML = '💗 💗 💗';
+    document.getElementById('feedback').textContent = 'Your prize is unlimited love from me. I love you, Babi!';
+    document.getElementById('nextQ').style.display = 'none';
+  } else {
+    renderQuestion();
+  }
+}
 
 const openWhenMessages = {
   miss: "I miss you too, babi! I wish I could hug and kiss you right now. 🥺❤️",
@@ -179,11 +227,8 @@ const openWhenMessages = {
 };
 
 function openWhen(key) {
-  document.getElementById("openWhenMessage").textContent =
-    openWhenMessages[key];
+  document.getElementById("openWhenMessage").textContent = openWhenMessages[key];
 }
-
-
 </script>
 </body>
 </html>
