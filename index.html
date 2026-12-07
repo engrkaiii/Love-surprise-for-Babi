@@ -136,21 +136,25 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
  <footer class="foot">MADE ESPECIALLY FOR BABI · WITH LOVE ♡</footer>
 </main>
 <script>
-function unlockBabi(event){
- event.preventDefault();
- const entered=document.getElementById('babiPassword').value;
- if(entered==='102526'){
-  document.body.classList.remove('locked');
-  document.getElementById('passwordGate').remove();
-  window.scrollTo(0,0);
- }else{
-  document.getElementById('passwordError').textContent =
-      'Oops, you already forgot? Try again, babi! ♡';
-document.getElementById('babiPassword').value = '';
-    document.getElementById('babiPassword').focus();
- }
- return false;
-}
+
+document.getElementById("passwordForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const password = document.getElementById("babiPassword").value.trim();
+
+  if (password === "102526") {
+    document.body.classList.remove("locked");
+    document.getElementById("passwordGate").remove();
+    window.scrollTo(0, 0);
+  } else {
+    document.getElementById("passwordError").textContent =
+      "Oops, you already forgot? Try again, babi! ♡";
+
+    document.getElementById("babiPassword").value = "";
+    document.getElementById("babiPassword").focus();
+  }
+});
+
 const panels=['letter','secrets','quiz','surprise'];
 function showPanel(id){panels.forEach(p=>document.getElementById(p).classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'});}
 const secrets=['You make ordinary days feel extraordinary. ♡','I hope you never doubt my love for you.','No matter how busy I am, you're always in my mind.','Miss na kita. Yung tipong hindi lang hug ang gusto ko. HEHEHE.','Warning: This message comes with unlimited kisses. Redeemable anytime, anywhere, preferably when we're alone. 🤭'];
