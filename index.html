@@ -86,7 +86,7 @@ main{max-width:920px;margin:auto;padding:35px 18px 60px}.center{text-align:cente
  </section>
  <section id="surprise" class="panel center">
   <div style="font-size:42px">🌷💗🌷</div><h3>You are my favorite surprise.</h3>
-  <p>And here's a little promise: I'll keep finding new ways to make you smile, laugh, and feel loved.</p>
+  <p>And here's a little promise: Your favorite person is currently accepting unlimited kisses, cuddles, and a few extra-special requests. No need to book an appointment. HAHAHA. 😏💗</p>
   <div style="font-size:30px">❤️</div>
  </section>
  <section class="soft">
@@ -136,7 +136,7 @@ function unlockBabi(event){
   document.getElementById('passwordGate').remove();
   window.scrollTo(0,0);
  }else{
-  document.getElementById('passwordError').textContent='Oops, that is not the code. Try again, babi! ♡';
+  document.getElementById('passwordError').textContent='Oops, you already forgot? Try again, babi! ♡';
   document.getElementById('babiPassword').value='';
   document.getElementById('babiPassword').focus();
  }
@@ -144,17 +144,33 @@ function unlockBabi(event){
 }
 const panels=['letter','secrets','quiz','surprise'];
 function showPanel(id){panels.forEach(p=>document.getElementById(p).classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'});}
-const secrets=['You make ordinary days feel extraordinary. ♡','I hope you never doubt how important you are to me.','No matter how busy life gets, you will always have a place in my heart.','If hugs could travel through screens, I would send you a thousand right now.'];
+const secrets=['You make ordinary days feel extraordinary. ♡','I hope you never doubt my love for you.','No matter how busy I am, you're always in my mind.','Miss na kita. Yung tipong hindi lang hug ang gusto ko. HEHEHE.','Warning: This message comes with unlimited kisses. Redeemable anytime, anywhere, preferably when we're alone. 🤭'];
 let secretIndex=0;function nextSecret(){document.getElementById('secretText').textContent=secrets[secretIndex++%secrets.length];}
 let loveCount=0;function sendLove(){loveCount++;document.getElementById('loveCount').textContent='Love sent: '+loveCount;document.getElementById('loveNote').textContent=loveCount>=10?'A million more hugs and kisses for you, Babi! 💗':'Sending you another little hug! ♡';}
 const questions=[
  {q:'Who is the luckiest person in this relationship?',a:['Me, obviously!','You, because you have me!','Both of us!'],correct:2,reply:'Correct! We are both lucky to have each other. 💗'},
- {q:'What is my favorite thing about you?',a:['Your smile','Your beautiful heart','Everything about you'],correct:2,reply:'Exactly! There is no choosing just one. 🥹'},
- {q:'How long will I keep choosing you?',a:['Only today','Until tomorrow','Every day, for as long as I can'],correct:2,reply:'That’s right, Babi. Always you. ❤️'}
+ {q:'What is my favorite thing about you?',a:['Your smile','Your beautiful heart','Everything about you'],correct:2,reply:'Exactly! There is no choosing just one.'},
+ {q:'How long will I keep choosing you?',a:['Only today','Until tomorrow','Every day, for as long as I can'],correct:2,reply:'That’s right, baby. Always ikaw. ❤️'}
 ];let qIndex=0;
 function startQuiz(){qIndex=0;renderQuestion();}
 function renderQuestion(){let q=questions[qIndex];document.getElementById('question').textContent='Question '+(qIndex+1)+': '+q.q;document.getElementById('feedback').textContent='';document.getElementById('nextQ').style.display='none';let c=document.getElementById('choices');c.innerHTML='';q.a.forEach((answer,i)=>{let b=document.createElement('button');b.textContent=answer;b.onclick=()=>{if(i===q.correct){c.querySelectorAll('button').forEach(x=>x.disabled=true);document.getElementById('feedback').textContent=q.reply;document.getElementById('nextQ').style.display='inline-block';}else{document.getElementById('feedback').textContent='Hehe, try again, babi! 💕';}};c.appendChild(b);});}
 function nextQuestion(){qIndex++;if(qIndex>=questions.length){document.getElementById('question').textContent='You passed my little love quiz!';document.getElementById('choices').innerHTML='💗 💗 💗';document.getElementById('feedback').textContent='Your prize is unlimited love from me. I love you, Babi!';document.getElementById('nextQ').style.display='none';}else renderQuestion();}
+
+const openWhenMessages = {
+  miss: "I miss you too, babi! I wish I could hug and kiss you right now. 🥺❤️",
+  sad: "It's okay to have bad days, mahal. You don't have to be strong all the time. I'm always here for you. 🫂",
+  mad: "I'm sorry if I hurt you, babi. Your feelings will always matter to me. Can I make it up to you? Lambing nalang kita!",
+  sleep: "Close your eyes na baby. Imagine me kissing your forehead and holding you until you fall asleep. Goodnight! 🌙",
+  kiss: "KISS COUPON 💋 Redeemable for unlimited kisses and hugs. No expiration!",
+  naughty: "Ohhh, so this is the envelope you chose? 🤭 Come closer, babi. I owe you lots of kisses and extra cuddles. 😏"
+};
+
+function openWhen(key) {
+  document.getElementById("openWhenMessage").textContent =
+    openWhenMessages[key];
+}
+
+
 </script>
 </body>
 </html>
